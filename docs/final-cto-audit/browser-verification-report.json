@@ -1,0 +1,379 @@
+{
+  "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "baseUrl": "http://127.0.0.1:3011",
+  "headerChecks": [
+    {
+      "check": "CSP frame-ancestors none & object-src none",
+      "pass": true,
+      "value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; upgrade-insecure-requests"
+    },
+    {
+      "check": "CSP connect-src has no wildcard https:",
+      "pass": true,
+      "value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; upgrade-insecure-requests"
+    },
+    {
+      "check": "X-Frame-Options DENY",
+      "pass": true,
+      "value": "DENY"
+    },
+    {
+      "check": "X-Content-Type-Options nosniff",
+      "pass": true,
+      "value": "nosniff"
+    },
+    {
+      "check": "HSTS present in production",
+      "pass": true,
+      "value": "max-age=31536000; includeSubDomains"
+    },
+    {
+      "check": "X-Powered-By header stripped",
+      "pass": true,
+      "value": null
+    }
+  ],
+  "bffLiveSecurityChecks": [
+    {
+      "check": "GET /api/auth/session private no-store",
+      "pass": true,
+      "status": 200,
+      "cacheControl": "private, no-store, max-age=0"
+    },
+    {
+      "check": "GET /api/bff/inventory unauthenticated returns 401 private no-store",
+      "pass": true,
+      "status": 401,
+      "code": "AUTH_SESSION_REQUIRED"
+    },
+    {
+      "check": "GET /api/bff/internal/debug unlisted route returns 404",
+      "pass": true,
+      "status": 404
+    },
+    {
+      "check": "POST /api/bff/orders missing X-CareGrid-Request blocked with 403 CSRF",
+      "pass": true,
+      "status": 403,
+      "code": "CSRF_VALIDATION_FAILED"
+    },
+    {
+      "check": "POST /api/bff/catalog/products unauthenticated fails closed with 401 at BFF",
+      "pass": true,
+      "status": 401
+    }
+  ],
+  "responsiveChecks": [
+    {
+      "route": "/",
+      "viewport": "360px",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "viewport": "390px",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "viewport": "768px",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "viewport": "1024px",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "viewport": "1440px",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pass": true
+    },
+    {
+      "route": "/medicines",
+      "viewport": "360px",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "pass": true
+    },
+    {
+      "route": "/medicines",
+      "viewport": "390px",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pass": true
+    },
+    {
+      "route": "/medicines",
+      "viewport": "768px",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "pass": true
+    },
+    {
+      "route": "/medicines",
+      "viewport": "1024px",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "pass": true
+    },
+    {
+      "route": "/medicines",
+      "viewport": "1440px",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pass": true
+    },
+    {
+      "route": "/pharmacies",
+      "viewport": "360px",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "pass": true
+    },
+    {
+      "route": "/pharmacies",
+      "viewport": "390px",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pass": true
+    },
+    {
+      "route": "/pharmacies",
+      "viewport": "768px",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "pass": true
+    },
+    {
+      "route": "/pharmacies",
+      "viewport": "1024px",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "pass": true
+    },
+    {
+      "route": "/pharmacies",
+      "viewport": "1440px",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "viewport": "360px",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "viewport": "390px",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "viewport": "768px",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "viewport": "1024px",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "pass": true
+    },
+    {
+      "route": "/login",
+      "viewport": "1440px",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pass": true
+    },
+    {
+      "route": "/register",
+      "viewport": "360px",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "pass": true
+    },
+    {
+      "route": "/register",
+      "viewport": "390px",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pass": true
+    },
+    {
+      "route": "/register",
+      "viewport": "768px",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "pass": true
+    },
+    {
+      "route": "/register",
+      "viewport": "1024px",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "pass": true
+    },
+    {
+      "route": "/register",
+      "viewport": "1440px",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pass": true
+    },
+    {
+      "route": "/erp/dashboard",
+      "viewport": "360px",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "pass": true
+    },
+    {
+      "route": "/erp/dashboard",
+      "viewport": "390px",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pass": true
+    },
+    {
+      "route": "/erp/dashboard",
+      "viewport": "768px",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "pass": true
+    },
+    {
+      "route": "/erp/dashboard",
+      "viewport": "1024px",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "pass": true
+    },
+    {
+      "route": "/erp/dashboard",
+      "viewport": "1440px",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pass": true
+    },
+    {
+      "route": "/forbidden",
+      "viewport": "360px",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "pass": true
+    },
+    {
+      "route": "/forbidden",
+      "viewport": "390px",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "pass": true
+    },
+    {
+      "route": "/forbidden",
+      "viewport": "768px",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "pass": true
+    },
+    {
+      "route": "/forbidden",
+      "viewport": "1024px",
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "pass": true
+    },
+    {
+      "route": "/forbidden",
+      "viewport": "1440px",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "pass": true
+    }
+  ],
+  "accessibilityChecks": [
+    {
+      "route": "/",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/medicines",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/pharmacies",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/register",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/erp/dashboard",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/forbidden",
+      "violationCount": 0,
+      "violations": []
+    }
+  ],
+  "interactiveChecks": [
+    {
+      "check": "Login form Zod v4 client validation displays error message",
+      "pass": true
+    },
+    {
+      "check": "Public registration form exposes zero role/admin inputs",
+      "pass": true
+    },
+    {
+      "check": "Unauthenticated /erp/dashboard renders sign-in required guard",
+      "pass": true
+    },
+    {
+      "check": "Unauthenticated /account renders sign-in required guard",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "home-360px.png",
+    "home-1440px.png",
+    "pharmacies-360px.png",
+    "pharmacies-1440px.png",
+    "login-360px.png",
+    "login-1440px.png",
+    "erp-dashboard-360px.png",
+    "erp-dashboard-1440px.png"
+  ],
+  "consoleErrors": []
+}

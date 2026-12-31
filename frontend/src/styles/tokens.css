@@ -1,0 +1,178 @@
+/* ============================================================================
+ * CareGrid Pharmacy ERP — Centralized Design System Tokens
+ * Clinical / Healthcare Teal Palette (Light + Dark Modes)
+ * ============================================================================ */
+
+:root {
+  /* Core Surfaces & Canvas (Clinic / Healthcare Teal) */
+  --bg-canvas: #F2F7F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #EAF2F1;
+  --bg-sidebar: #111C1D;
+  --bg-sidebar-hover: #1A2B2D;
+  --bg-sidebar-border: #1F3234;
+
+  /* Ink & Borders */
+  --text-primary: #18181B;
+  --text-secondary: #64748B;
+  --border-subtle: #DCE8E6;
+  --border-strong: #C3D7D4;
+
+  /* Brand Palette (Clinical Teal) */
+  --brand-primary: #0F766E;
+  --brand-primary-dark: #115E59;
+  --brand-primary-soft: #E5F4F2;
+  --brand-primary-border: #B5DFD9;
+
+  /* KPI Pastel Tokens (Light) */
+  --kpi-positive-bg: #D5EFE4;
+  --kpi-negative-bg: #F3D5D7;
+  --kpi-info-bg: #D4E2F4;
+  --kpi-secondary-bg: #E0D9F5;
+  --kpi-warning-bg: #F3E5CC;
+
+  /* KPI Semantic Text Tokens (Light) */
+  --kpi-positive-text: #065F46;
+  --kpi-negative-text: #991B1B;
+  --kpi-info-text: #1E40AF;
+  --kpi-secondary-text: #5B21B6;
+  --kpi-warning-text: #92400E;
+
+  /* Dotted Canvas Dot Color */
+  --dot-grid-color: rgba(15, 118, 110, 0.14);
+
+  /* ==========================================================================
+   * Legacy --cg-* Token Aliases (Backwards-compatible in Light & Dark Modes)
+   * ========================================================================== */
+  --cg-brand-50: var(--brand-primary-soft);
+  --cg-brand-100: #CCF0EB;
+  --cg-brand-200: var(--brand-primary-border);
+  --cg-brand-500: #14B8A6;
+  --cg-brand-600: var(--brand-primary);
+  --cg-brand-700: var(--brand-primary);
+  --cg-brand-800: var(--brand-primary-dark);
+  --cg-brand-900: #134E4A;
+
+  --cg-surface-canvas: var(--bg-canvas);
+  --cg-surface-card: var(--bg-surface);
+  --cg-surface-subtle: var(--bg-surface-subtle);
+  --cg-border-subtle: var(--border-subtle);
+  --cg-border-strong: var(--border-strong);
+  --cg-ink-primary: var(--text-primary);
+  --cg-ink-secondary: var(--text-secondary);
+  --cg-ink-muted: var(--text-secondary);
+
+  /* Semantic Status Colors (Light) */
+  --cg-success-bg: var(--kpi-positive-bg);
+  --cg-success-border: #A7DFC7;
+  --cg-success-text: var(--kpi-positive-text);
+
+  --cg-warning-bg: var(--kpi-warning-bg);
+  --cg-warning-border: #E5CC9E;
+  --cg-warning-text: var(--kpi-warning-text);
+
+  --cg-danger-bg: var(--kpi-negative-bg);
+  --cg-danger-border: #E7B2B6;
+  --cg-danger-text: var(--kpi-negative-text);
+
+  --cg-info-bg: var(--kpi-info-bg);
+  --cg-info-border: #B3CBE9;
+  --cg-info-text: var(--kpi-info-text);
+
+  /* Radii */
+  --cg-radius-sm: 0.5rem;
+  --cg-radius-md: 0.75rem;
+  --cg-radius-lg: 1rem;
+  --cg-radius-xl: 1.5rem;
+  --cg-radius-full: 9999px;
+
+  /* Restrained Elevation Shadows */
+  --cg-shadow-xs: 0 1px 2px rgba(17, 28, 29, 0.04);
+  --cg-shadow-sm: 0 2px 6px rgba(17, 28, 29, 0.06), 0 1px 2px rgba(17, 28, 29, 0.04);
+  --cg-shadow-md: 0 8px 24px rgba(17, 28, 29, 0.08);
+
+  /* Focus Ring */
+  --cg-focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--brand-primary);
+
+  /* Z-Index Layers */
+  --cg-z-sticky: 20;
+  --cg-z-header: 30;
+  --cg-z-drawer: 40;
+  --cg-z-modal: 50;
+  --cg-z-toast: 60;
+
+  /* Motion Durations */
+  --cg-motion-fast: 120ms;
+  --cg-motion-base: 180ms;
+}
+
+.dark {
+  /* Core Surfaces & Canvas (Dark Clinical Slate) */
+  --bg-canvas: #0E1116;
+  --bg-surface: #171B24;
+  --bg-surface-subtle: #1F2532;
+  --bg-sidebar: #11141B;
+  --bg-sidebar-hover: #1A202C;
+  --bg-sidebar-border: #222836;
+
+  /* Ink & Borders */
+  --text-primary: #F4F4F5;
+  --text-secondary: #9CA3AF;
+  --border-subtle: #252B37;
+  --border-strong: #364054;
+
+  /* Brand Palette (Dark-adapted Clinical Teal) */
+  --brand-primary: #0F766E;
+  --brand-primary-dark: #115E59;
+  --brand-primary-soft: #132C2B;
+  --brand-primary-border: #1E4E4A;
+
+  /* KPI Pastel Tokens (Dark) */
+  --kpi-positive-bg: #1B332A;
+  --kpi-negative-bg: #382125;
+  --kpi-info-bg: #1F2B3D;
+  --kpi-secondary-bg: #29243D;
+  --kpi-warning-bg: #362D1D;
+
+  /* KPI Semantic Text Tokens (Dark) */
+  --kpi-positive-text: #6EE7B7;
+  --kpi-negative-text: #FCA5A5;
+  --kpi-info-text: #93C5FD;
+  --kpi-secondary-text: #C4B5FD;
+  --kpi-warning-text: #FCD34D;
+
+  /* Dotted Canvas Dot Color */
+  --dot-grid-color: rgba(148, 163, 184, 0.14);
+
+  /* Legacy --cg-* Dark Aliases */
+  --cg-brand-50: var(--brand-primary-soft);
+  --cg-brand-100: #173A38;
+  --cg-brand-200: var(--brand-primary-border);
+  --cg-brand-500: #2DD4BF;
+  --cg-brand-600: var(--brand-primary);
+  --cg-brand-700: #14B8A6;
+  --cg-brand-800: #5EEAD4;
+  --cg-brand-900: #99F6E4;
+
+  --cg-success-bg: var(--kpi-positive-bg);
+  --cg-success-border: #254D3E;
+  --cg-success-text: var(--kpi-positive-text);
+
+  --cg-warning-bg: var(--kpi-warning-bg);
+  --cg-warning-border: #524227;
+  --cg-warning-text: var(--kpi-warning-text);
+
+  --cg-danger-bg: var(--kpi-negative-bg);
+  --cg-danger-border: #5A2E35;
+  --cg-danger-text: var(--kpi-negative-text);
+
+  --cg-info-bg: var(--kpi-info-bg);
+  --cg-info-border: #2E425E;
+  --cg-info-text: var(--kpi-info-text);
+
+  --cg-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --cg-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.36);
+  --cg-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
+
+  --cg-focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px #14B8A6;
+}

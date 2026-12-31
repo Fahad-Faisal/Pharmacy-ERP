@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+model Organization {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code            String   @unique @db.VarChar(64)
+  name            String   @db.VarChar(200)
+  orgType         String   @map("org_type") @db.VarChar(40)
+  legalName       String?  @map("legal_name") @db.VarChar(250)
+  registrationNo  String?  @map("registration_no") @db.VarChar(120)
+  taxId           String?  @map("tax_id") @db.VarChar(120)
+  status          String   @default("ACTIVE") @db.VarChar(32)
+  parentOrgId     String?  @map("parent_org_id") @db.Uuid
+  countryCode     String   @default("BD") @map("country_code") @db.Char(2)
+  defaultCurrency String   @default("BDT") @map("default_currency") @db.Char(3)
+  metadata        Json     @default("{}")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  locations Location[]
+
+  @@map("organizations")
+}
+
+model Location {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId    String   @map("organization_id") @db.Uuid
+  regionId          String?  @map("region_id") @db.Uuid
+  code              String   @unique @db.VarChar(64)
+  name              String   @db.VarChar(200)
+  locationType      String   @map("location_type") @db.VarChar(40)
+  status            String   @default("ACTIVE") @db.VarChar(32)
+  addressLine1      String   @map("address_line1") @db.VarChar(255)
+  addressLine2      String?  @map("address_line2") @db.VarChar(255)
+  area              String?  @db.VarChar(120)
+  city              String   @default("Dhaka") @db.VarChar(100)
+  district          String   @default("Dhaka") @db.VarChar(100)
+  postalCode        String?  @map("postal_code") @db.VarChar(20)
+  countryCode       String   @default("BD") @map("country_code") @db.Char(2)
+  latitude          Decimal? @db.Decimal(10, 7)
+  longitude         Decimal? @db.Decimal(10, 7)
+  phone             String?  @db.VarChar(40)
+  operatingHours    Json     @default("{}") @map("operating_hours")
+  supportsColdChain Boolean  @default(false) @map("supports_cold_chain")
+  supportsPickup    Boolean  @default(false) @map("supports_pickup")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@map("locations")
+}
+
+model User {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  externalAuthId String?   @unique @map("external_auth_id") @db.VarChar(191)
+  email          String    @unique @db.VarChar(255)
+  phone          String?   @unique @db.VarChar(40)
+  fullName       String    @map("full_name") @db.VarChar(200)
+  userType       String    @default("STAFF") @map("user_type") @db.VarChar(40)
+  status         String    @default("ACTIVE") @db.VarChar(32)
+  mfaEnabled     Boolean   @default(false) @map("mfa_enabled")
+  lastLoginAt    DateTime? @map("last_login_at") @db.Timestamptz
+  deactivatedAt  DateTime? @map("deactivated_at") @db.Timestamptz
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  roleAssignments UserRoleAssignment[]
+
+  @@map("users")
+}
+
+model Role {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code         String   @unique @db.VarChar(80)
+  name         String   @db.VarChar(150)
+  description  String?
+  isSystemRole Boolean  @default(false) @map("is_system_role")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  permissions RolePermission[]
+  assignments UserRoleAssignment[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String   @unique @db.VarChar(120)
+  module      String   @db.VarChar(60)
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String   @map("role_id") @db.Uuid
+  permissionId String   @map("permission_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRoleAssignment {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  roleId         String    @map("role_id") @db.Uuid
+  scopeType      String    @map("scope_type") @db.VarChar(32)
+  organizationId String?   @map("organization_id") @db.Uuid
+  locationId     String?   @map("location_id") @db.Uuid
+  assignedBy     String?   @map("assigned_by") @db.Uuid
+  isActive       Boolean   @default(true) @map("is_active")
+  expiresAt      DateTime? @map("expires_at") @db.Timestamptz
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@map("user_role_assignments")
+}
